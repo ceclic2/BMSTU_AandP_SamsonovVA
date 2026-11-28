@@ -33,10 +33,10 @@ int main()
     cout << "Введите значение X и Y: ";
     cin >> a >> b;
 
-    if(((pow(a+R,2)+pow(b+R,2))<=R*R) && (a<=b<=0)){
+    if(((pow(a+R,2)+pow(b+R,2))<=R*R) && (a<=b and b<=0)){
         cout << "Попадает";
     }
-    else if(((pow(a+R,2)+pow(b+R,2))<=R*R) && (a>=b>=0)){
+    else if(((pow(a+R,2)+pow(b+R,2))<=R*R) && (a>=b and b>=0)){
         cout << "Попадает";
     }
     else{
