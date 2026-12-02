@@ -1,60 +1,61 @@
 #include <iostream>
 #include <vector>
-#include<cstdlib>
-#include<cmath>
+#include <cstdlib>
 using namespace std;
 
-vector<vector<float>> MakeMatr(int a) {//функция создания матрицы
+vector<vector<float>> MakeMatr(int a, int b) {//функция создания матрицы
     vector<vector<float>> mass(a);
     for (int i = 0; i < a; i++) {
-        vector<float> b(a);
-        for (int j = 0; j < a; j++) {
-            b[j] = rand() % 10;
+        vector<float> c(b);
+        for (int j = 0; j < b; j++) {
+            c[j] = rand() % 10;
         }
-        mass[i] = b;
+        mass[i] = c;
     }
     return mass;
 }
 
-int PrintMatr(vector<vector<float>> mass, int a) {
+int PrintMatr(vector<vector<float>> mass, int a, int b) {
     for (int i = 0; i < a; i++) {
-        for (int j = 0; j < a; j++){
+        for (int j = 0; j < b; j++){
             cout << mass[i][j] << "\t";
         }
         cout << endl;
     }
     return 0;
 }
-///----------------------------------------------------------
-float Midle(vector<vector<float>> mass,int a) {
-    double summ=0;
+
+int Null(vector<vector<float>> mass, int a, int b) {
+    int k=0;
     for (int i = 0; i < a; i++) {
-        for (int j = 0; j < a; j++) {
-            summ += mass[i][j];
+        for (int j = 0; j < b; j++) {
+            if (mass[i][j]==0){
+                k++;
+                break;
+            } 
         }
     }
-    return summ / (a * a);
+    return k;
 }
-///----------------------------------------------------------
-float Disp(vector<vector<float>> mass,int a,float midl) {
-    float summ=0;
-    for (int i = 0; i < a; i++) {
-        for (int j = 0; j < a; j++) {
-            summ += pow(mass[i][j]-midl,2);
-        }
-    }
-    return (summ / (a * a - 1));
-}
-///----------------------------------------------------------
-int CorrectMatr(vector<vector<float>> mass, int a,float dis,float midl) {
-    for (int i = 0; i < a; i++) {
-        for (int j = 0; j < a; j++) {
-            if ((abs(mass[i][j] - midl)) > sqrt(dis)) {
-                mass[i][j] = midl;
+
+vector<int> Seriya(vector<vector<float>> mass, int a, int b) {
+    int k=0;
+    int n=0;
+    for (int j = 0; j < b; j++) {
+        int m = 1;
+        for (int i = 1; i < a; i++) {
+            if (mass[i][j]==mass[i-1][j]) m++;
+            else{
+                if (k<m){k=m;n=j+1;}
+                m=1;
             }
         }
+        if (k<m){k=m;n=j+1;}
     }
-    return 0;
+    vector<int> man(2);
+    man[0] = n;
+    man[1] = k;
+    return man;
 }
 
 
@@ -64,18 +65,18 @@ int CorrectMatr(vector<vector<float>> mass, int a,float dis,float midl) {
 int main() {
     setlocale(LC_ALL, "RU");
     
-    int a;
-    cout << "Ведите кол-во строк и столбцов:"; cin >> a;
+    int a, b;
+    cout << "Введите кол-во строк:"; cin >> a;
+    cout << "Введите кол-во столбцов: "; cin >> b;
     
-    vector<vector<float>> mass = MakeMatr(a);
-    PrintMatr(mass, a);
+    vector<vector<float>> mass = MakeMatr(a, b);
+    PrintMatr(mass, a, b);
     cout << endl;
-    
-    cout << "Средн. знач:"<< Midle(mass, a)<<endl;
-    float midl = Midle(mass, a);
-    cout << "Дисперсия:" << Disp(mass, a, midl) << endl;
-    float dis = Disp(mass, a, midl);
-    CorrectMatr(mass, a, dis, midl);
+
+    cout << "Кол-во строк с хотя бы одним нулевым элементом: " << Null(mass, a, b) << endl;
+    int n = Seriya(mass, a, b)[0];
+    int k = Seriya(mass, a, b)[1];
+    cout << "Столбец с самой длинной серией повторяющихся чисел и её длина: " << n << ", " << k << endl;
+
     return 0;
-    
 }
